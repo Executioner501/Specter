@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "status": "building",
+  "updatedAt": 1784287122131,
+  "sessionId": "cmps_1784287122128_oha51qk",
+  "projectPath": "C:\\Users\\saidi\\hell",
+  "projectName": "hell",
+  "snapshot": {
+    "messages": [],
+    "todos": [],
+    "planHistory": [],
+    "models": {
+      "planner": {
+        "model": "~anthropic/claude-haiku-latest",
+        "temperature": 0,
+        "parallelToolCalls": true
+      },
+      "editor": {
+        "model": "~anthropic/claude-haiku-latest",
+        "temperature": 0,
+        "parallelToolCalls": true
+      },
+      "fixer": {
+        "model": "~anthropic/claude-haiku-latest",
+        "temperature": 0,
+        "parallelToolCalls": true
+      }
+    },
+    "approvalMode": "ask",
+    "onboardingHandled": false
+  },
+  "resume": {
+    "agentWasRunning": false
+  }
+}

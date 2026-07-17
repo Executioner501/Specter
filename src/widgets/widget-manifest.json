@@ -1,0 +1,87 @@
+{
+    "version": "1.0.0",
+    "widgets": [
+        {
+            "uri": "/risk-card",
+            "name": "Contract Risk Card",
+            "description": "Interactive red/yellow/green clause risk list, optionally enriched with Indian statutory compliance flags and redline suggestions.",
+            "examples": [
+                {
+                    "name": "Clause Analysis",
+                    "description": "Result of analyze_clauses for a vendor NDA",
+                    "data": {
+                        "mode": "analysis",
+                        "contractType": "vendor_nda",
+                        "contractTypeLabel": "Vendor Agreement / NDA",
+                        "clauses": [
+                            {
+                                "id": "c1",
+                                "text": "Confidentiality obligations under this Agreement shall survive in perpetuity, with no exceptions for independently developed or publicly available information.",
+                                "category": "confidentiality",
+                                "categoryLabel": "Confidentiality",
+                                "riskLevel": "red",
+                                "reason": "Perpetual confidentiality with no standard carve-outs is unusually one-sided and hard to comply with over time."
+                            },
+                            {
+                                "id": "c2",
+                                "text": "This Agreement shall automatically renew for successive one-year terms unless either party provides 90 days written notice prior to expiration.",
+                                "category": "auto_renewal",
+                                "categoryLabel": "Auto-Renewal",
+                                "riskLevel": "yellow",
+                                "reason": "A 90-day notice window is long enough that it is easy to miss, unintentionally locking a party in for another year."
+                            },
+                            {
+                                "id": "c3",
+                                "text": "Either party may terminate this Agreement for convenience upon 30 days written notice to the other party.",
+                                "category": "termination",
+                                "categoryLabel": "Termination",
+                                "riskLevel": "green",
+                                "reason": "Mutual termination-for-convenience with a clear, reasonable notice period is standard and fair."
+                            }
+                        ],
+                        "riskSummary": { "red": 1, "yellow": 1, "green": 1, "total": 3 },
+                        "disclaimer": "This analysis is informational only and does not constitute legal advice."
+                    }
+                },
+                {
+                    "name": "Legal Compliance Check",
+                    "description": "Result of check_legal_compliance for an employment contract",
+                    "data": {
+                        "mode": "compliance",
+                        "contractType": "employment",
+                        "contractTypeLabel": "Employment / Offer Letter",
+                        "clauses": [
+                            {
+                                "id": "c1",
+                                "text": "Employee shall not, for a period of 5 years anywhere in India, engage in any business competitive with the Company.",
+                                "category": "non_compete",
+                                "categoryLabel": "Non-Compete",
+                                "riskLevel": "red",
+                                "reason": "An unbounded 5-year, all-of-India restriction is far broader than what is typically enforceable."
+                            }
+                        ],
+                        "riskSummary": { "red": 1, "yellow": 0, "green": 0, "total": 1 },
+                        "complianceFlags": [
+                            {
+                                "clauseId": "c1",
+                                "clauseCategory": "Non-Compete",
+                                "statute": "Indian Contract Act, 1872",
+                                "section": "Section 27",
+                                "issue": "A post-employment non-compete of this breadth is likely void as a restraint of trade under Section 27.",
+                                "severity": "likely_void"
+                            }
+                        ],
+                        "disclaimer": "This compliance check is informational only and does not constitute legal advice. Always consult a qualified lawyer before acting on flagged clauses."
+                    }
+                }
+            ],
+            "tags": [
+                "contract",
+                "legal",
+                "risk",
+                "compliance"
+            ]
+        }
+    ],
+    "generatedAt": "2026-07-17T00:00:00.000Z"
+}
